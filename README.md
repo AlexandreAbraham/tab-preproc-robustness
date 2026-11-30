@@ -98,3 +98,17 @@ itself (the `neuralk` package).
 | `scripts/run_benchmark.py`, `scripts/gather_results.py` | Benchmark runner and result aggregation |
 | `my_foundry_ce/`, `my_tabbench/` | Preprocessing operators (one module per knob) and model wrappers |
 | `data/datasets/` | Dataset loaders |
+
+## Citation
+
+```bibtex
+@article{ledain2026,
+ title = {Preprocessing Robustness in Heterogeneous Tabular Learning:
+ Sensitivity and Volatility Indices Across Model Families},
+ author = {Le Dain, Louis and Abraham, Alexandre and Papotti, Paolo},
+ journal = {Transactions on Machine Learning Research},
+ year = {2026},
+ month = {December},
+ url = {https://openreview.net/forum?id=1JhhSxdBS1}
+}
+```
