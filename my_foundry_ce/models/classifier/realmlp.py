@@ -1,0 +1,65 @@
+from neuralk_foundry_ce.models.classifier.base import ClassifierModel
+from neuralk_foundry_ce.utils.splitting import with_masked_split
+from neuralk_foundry_ce.config import global_config
+import pandas as pd
+import numpy as np 
+
+class RealMLPClassifier(ClassifierModel):
+    """
+    Apply a RealMLP classifier to tabular data.
+
+    Inputs
+    ------
+    - X : Feature matrix for prediction.
+    - y : Target labels for training.
+    - splits : Optional train/val/test split masks (handled externally).
+
+    Outputs
+    -------
+    - y_pred : Predicted class labels.
+    - y_score : Class probabilities (stored in `extras`).
+
+    Notes
+    -----
+    Requires `autogluon` to be installed.
+    """  
+    name = "my-realmlp-classifier"
+
+    def __init__(self):
+        super().__init__()
+        self.tunable = False
+
+    def init_model(self, config):
+        self.config = config
+
+    @with_masked_split
+    def train(self, X, y):
+        from autogluon.tabular import TabularPredictor
+
+        self.label = "target"
+        self.model = TabularPredictor(label =self.label)
+        X = X.reset_index(drop=True)
+        y = pd.Series(y).reset_index(drop=True)
+
+        df_train = X.copy()
+        df_train[self.label] = y
+        hyperparams = {"REALMLP": {},
+                        }
+    
+        self.model.fit(
+            train_data = df_train,
+            hyperparameters = hyperparams,
+        )
+    @with_masked_split
+    def forward(self, X):
+        X = X.reset_index(drop=True)
+        self.extras['y_score'] = np.array(self.model.predict_proba(X))
+        return np.array(self.model.predict(X))
+
+    def get_fixed_params(self, tags):
+        return {
+            "verbosity": 0,
+        }
+    
+    def get_model_params(self, trial, tags):
+        return { }

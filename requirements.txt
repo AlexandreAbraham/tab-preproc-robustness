@@ -1,0 +1,21 @@
+# Regenerating the paper's figures and tables (scripts/make_paper.py)
+polars
+pandas
+numpy
+scipy
+matplotlib
+
+# Re-running the benchmark (scripts/run_benchmark.py) additionally needs
+# neuralk_foundry_ce and tabbench (see README), plus:
+scikit-learn
+skrub
+xgboost
+torch
+transformers
+gensim
+tabicl
+fasttext
+rtdl_num_embeddings
+sentence_transformers
+shap
+tqdm

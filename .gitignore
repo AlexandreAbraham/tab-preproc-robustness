@@ -1,0 +1,6 @@
+__pycache__/
+cache/
+paper_outputs/
+catboost_info/
+data/datasets/*/*.csv
+data/datasets/*/*.parquet
